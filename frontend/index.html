@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <h1>Resume Analyzer</h1>
+        <p>Upload a resume or paste text to get instant AI-powered feedback.</p>
+      </div>
+      <div class="status" id="status">Ready to analyze</div>
+    </header>
+
+    <main>
+      <section class="card card-controls">
+        <div class="tabs">
+          <button class="tab-button active" data-target="file-form">Upload Resume</button>
+          <button class="tab-button" data-target="text-form">Paste Resume Text</button>
+        </div>
+
+        <form id="file-form" class="form-section active">
+          <label for="resumeFile">Choose a PDF or Word document</label>
+          <input type="file" id="resumeFile" accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+          <button type="button" id="uploadButton">Analyze Resume File</button>
+        </form>
+
+        <form id="text-form" class="form-section">
+          <label for="resumeText">Paste resume text</label>
+          <textarea id="resumeText" rows="12" placeholder="Paste resume content here..."></textarea>
+          <button type="button" id="analyzeTextButton">Analyze Resume Text</button>
+        </form>
+      </section>
+
+      <section class="card card-results">
+        <div class="results-header">
+          <h2>Analysis Results</h2>
+          <button id="clearButton" class="secondary">Clear</button>
+        </div>
+        <div id="errorMessage" class="error-message" hidden></div>
+        <div id="results" class="results">
+          <p class="placeholder">Submit a resume file or text to see analysis here.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
